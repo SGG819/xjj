@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>金穗芯科技有限公司 - 玉米性状智能预测分析平台</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.8/dist/chart.umd.min.js"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#2e7d32', secondary: '#81c784', accent: '#f57c00', light: '#f1f8e9', dark: '#1b5e20'
+                    }
+                }
+            }
+        }
+    </script>
+    <style type="text/tailwindcss">
+        @layer utilities {
+            .content-auto { content-visibility: auto; }
+            .agri-gradient { background: linear-gradient(135deg, #2e7d32 0%, #81c784 100%); }
+            .card-hover { @apply transition-all duration-300 hover:shadow-lg hover:-translate-y-1; }
+            .input-focus { @apply focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none; }
+        }
+    </style>
+</head>
+<body class="bg-light font-sans text-gray-800 min-h-screen flex flex-col">
+
+    <!-- 登录页面 -->
+    <div id="login-page" class="flex items-center justify-center min-h-screen p-4 bg-gray-50">
+        <div class="w-full max-w-md">
+            <div class="bg-white rounded-2xl shadow-xl overflow-hidden card-hover">
+                <div class="agri-gradient p-6 text-center text-white">
+                    <div class="flex justify-center mb-2"><i class="fa fa-leaf text-4xl animate-pulse"></i></div>
+                    <h1 class="text-2xl font-bold">金穗芯科技有限公司</h1>
+                    <p class="text-white/90 text-sm">玉米性状智能预测分析平台</p>
+                </div>
+                <div class="p-6 space-y-6">
+                    <div class="space-y-2">
+                        <label class="text-sm font-medium text-gray-700">账号</label>
+                        <div class="relative">
+                            <i class="fa fa-user absolute left-3 top-1/2 -translate-y-1/2 text-gray-400"></i>
+                            <input id="username" type="text" class="w-full pl-10 pr-4 py-3 border border-gray-300 rounded-lg input-focus" placeholder="请输入您的账号">
+                        </div>
+                    </div>
+                    <div class="space-y-2">
+                        <label class="text-sm font-medium text-gray-700">密码</label>
+                        <div class="relative">
+                            <i class="fa fa-lock absolute left-3 top-1/2 -translate-y-1/2 text-gray-400"></i>
+                            <input id="password" type="password" class="w-full pl-10 pr-4 py-3 border border-gray-300 rounded-lg input-focus" placeholder="请输入您的密码">
+                        </div>
+                    </div>
+                    <button id="login-btn" class="w-full py-3 bg-primary text-white rounded-lg font-medium transition-all hover:bg-dark active:scale-98">
+                        登录系统
+                    </button>
+                    <p class="text-center text-sm text-gray-500">
+                        没有账号？<a href="#" id="register-link" class="text-primary hover:underline">立即注册</a>
+                    </p>
+                </div>
+            </div>
+            <p class="text-center text-gray-500 text-xs mt-6">© 2026 金穗芯科技有限公司 版权所有</p>
+        </div>
+    </div>
+
+    <!-- 注册页面 (默认隐藏) -->
+    <div id="register-page" class="hidden flex items-center justify-center min-h-screen p-4 bg-gray-50">
+        <div class="w-full max-w-md">
+            <div class="bg-white rounded-2xl shadow-xl overflow-hidden card-hover">
+                <div class="agri-gradient p-6 text-center text-white">
+                    <div class="flex justify-center mb-2"><i class="fa fa-user-plus text-4xl"></i></div>
+                    <h1 class="text-2xl font-bold">用户注册</h1>
+                    <p class="text-white/90 text-sm">加入金穗芯科技</p>
+                </div>
+                <div class="p-6 space-y-4">
+                    <div class="space-y-2">
+                        <label class="text-sm font-medium text-gray-700">账号</label>
+                        <input id="reg-username" type="text" class="w-full px-4 py-3 border border-gray-300 rounded-lg input-focus">
+                    </div>
+                    <div class="space-y-2">
+                        <label class="text-sm font-medium text-gray-700">密码</label>
+                        <input id="reg-password" type="password" class="w-full px-4 py-3 border border-gray-300 rounded-lg input-focus">
+                    </div>
+                    <button id="register-btn" class="w-full py-3 bg-primary text-white rounded-lg font-medium">立即注册</button>
+                    <p class="text-center text-sm text-gray-500">
+                        已有账号？<a href="#" id="back-to-login" class="text-primary hover:underline">立即登录</a>
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 主界面 (默认隐藏) -->
+    <div id="main-page" class="hidden flex flex-col h-screen">
+        <header class="agri-gradient text-white shadow-md z-50">
+            <div class="container mx-auto px-4 py-3 flex items-center justify-between">
+                <div class="flex items-center gap-2">
+                    <i class="fa fa-leaf text-2xl"></i>
+                    <h1 class="text-xl font-bold hidden sm:block">金穗芯科技</h1>
+                </div>
+                <div class="flex items-center gap-4">
+                    <span class="hidden sm:block font-medium" id="user-name">农业研究员</span>
+                    <button id="logout-btn" class="text-white/80 hover:text-white"><i class="fa fa-sign-out"></i></button>
+                </div>
+            </div>
+        </header>
+        <main class="flex-1 flex overflow-hidden">
+            <aside class="w-64 bg-white shadow-md md:relative fixed inset-y-0 left-0 transform -translate-x-full md:translate-x-0 transition-transform z-40">
+                <nav class="py-4">
+                    <a href="#" class="flex items-center gap-3 px-4 py-3 text-primary bg-primary/5 border-r-4 border-primary"><i class="fa fa-home w-5"></i><span>数据分析</span></a>
+                    <a href="#" class="flex items-center gap-3 px-4 py-3 text-gray-600 hover:bg-gray-50"><i class="fa fa-history w-5"></i><span>历史记录</span></a>
+                </nav>
+            </aside>
+            <div class="flex-1 overflow-y-auto p-6 bg-gray-50" id="main-content">
+                <!-- 动态内容 -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div class="bg-white p-6 rounded-xl shadow">
+                        <h3 class="font-bold text-lg mb-4">产量预测趋势</h3>
+                        <canvas id="yieldChart"></canvas>
+                    </div>
+                    <div class="bg-white p-6 rounded-xl shadow">
+                        <h3 class="font-bold text-lg mb-4">性状分析</h3>
+                        <canvas id="traitChart"></canvas>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script>
+        // 定义服务器地址 - 关键修改点
+        const API_URL = 'http://localhost:3000'; 
+
+        // 登录逻辑
+        document.getElementById('login-btn').addEventListener('click', async () => {
+            const username = document.getElementById('username').value;
+            const password = document.getElementById('password').value;
+
+            try {
+                // 修改了 fetch 地址，使用 API_URL 变量
+                const response = await fetch(`${API_URL}/login`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ username, password })
+                });
+                
+                const data = await response.json();
+                if (data.success) {
+                    alert('登录成功！欢迎回来，' + data.user.username);
+                    showMainPage(data.user.username);
+                } else {
+                    alert('登录失败：' + data.message);
+                }
+            } catch (error) {
+                console.error('连接错误:', error);
+                alert('无法连接到服务器，请确保后端 (node serves.js) 正在运行！');
+            }
+        });
+
+        // 注册逻辑
+        document.getElementById('register-btn').addEventListener('click', async () => {
+            const username = document.getElementById('reg-username').value;
+            const password = document.getElementById('reg-password').value;
+
+            try {
+                // 修改了 fetch 地址
+                const response = await fetch(`${API_URL}/register`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ username, password })
+                });
+                const data = await response.json();
+                alert(data.message);
+                if (data.success) {
+                    document.getElementById('register-page').classList.add('hidden');
+                    document.getElementById('login-page').classList.remove('hidden');
+                }
+            } catch (error) {
+                alert('无法连接到服务器');
+            }
+        });
+
+        // 页面切换辅助函数
+        function showMainPage(name) {
+            document.getElementById('login-page').classList.add('hidden');
+            document.getElementById('main-page').classList.remove('hidden');
+            document.getElementById('user-name').innerText = name;
+            initCharts(); // 初始化图表
+        }
+
+        // 简单的图表初始化 (模拟数据)
+        function initCharts() {
+            const ctx1 = document.getElementById('yieldChart').getContext('2d');
+            new Chart(ctx1, {
+                type: 'line',
+                data: {
+                    labels: ['1月', '2月', '3月', '4月', '5月'],
+                    datasets: [{ label: '预测产量', data: [120, 190, 300, 500, 200], borderColor: '#2e7d32', tension: 0.3 }]
+                }
+            });
+            
+            const ctx2 = document.getElementById('traitChart').getContext('2d');
+            new Chart(ctx2, {
+                type: 'bar',
+                data: {
+                    labels: ['抗病性', '耐旱性', '蛋白质', '淀粉'],
+                    datasets: [{ label: '性状评分', data: [85, 90, 75, 88], backgroundColor: '#81c784' }]
+                }
+            });
+        }
+
+        // 页面跳转逻辑
+        document.getElementById('register-link').addEventListener('click', (e) => {
+            e.preventDefault();
+            document.getElementById('login-page').classList.add('hidden');
+            document.getElementById('register-page').classList.remove('hidden');
+        });
+
+        document.getElementById('back-to-login').addEventListener('click', (e) => {
+            e.preventDefault();
+            document.getElementById('register-page').classList.add('hidden');
+            document.getElementById('login-page').classList.remove('hidden');
+        });
+        
+        document.getElementById('logout-btn').addEventListener('click', () => {
+             location.reload();
+        });
+    </script>
+</body>
+</html>
